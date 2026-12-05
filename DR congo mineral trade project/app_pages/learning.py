@@ -372,20 +372,48 @@ def render_careers_and_quiz() -> None:
         submitted = st.form_submit_button("✨ Check my answers", type="primary")
 
     if submitted:
-        correct_answers = [
-            answer_copper == "Copper",
-            answer_coltan == "An ore that can contain tantalum and niobium minerals",
-            answer_cobalt == "Some battery chemistries use cobalt, while others use less or none",
+        answer_reviews = [
+            (
+                "Copper and electrical wiring",
+                answer_copper,
+                "Copper",
+                "Copper conducts electricity well, which makes it useful in wiring and cables.",
+            ),
+            (
+                "What coltan describes",
+                answer_coltan,
+                "An ore that can contain tantalum and niobium minerals",
+                "Coltan is an ore name. Tantalum and niobium are metals that can be recovered from it.",
+            ),
+            (
+                "Cobalt in batteries",
+                answer_cobalt,
+                "Some battery chemistries use cobalt, while others use less or none",
+                "Battery designs differ, so cobalt is used in some rechargeable batteries, not all of them.",
+            ),
         ]
-        score = sum(correct_answers)
-        st.session_state["mineral_quiz_score"] = score
-        if score == 3:
+        correct_count = sum(answer == correct for _, answer, correct, _ in answer_reviews)
+        st.session_state["mineral_quiz_score"] = correct_count
+
+        if correct_count == len(answer_reviews):
             st.success("🎉 3 out of 3—excellent work. You connected the materials to their uses.")
             st.balloons()
-        elif score > 0:
-            st.info(f"🌟 You got {score} out of 3. Review the Mineral lab, then try again.")
         else:
-            st.info("🧭 Start with the Mineral lab, then try the quiz again.")
+            st.info(f"🌟 You got {correct_count} out of 3. Review the answers below, then try again.")
+
+        with st.container(border=True):
+            st.subheader("Review your answers")
+            for question, answer, correct, explanation in answer_reviews:
+                if answer == correct:
+                    st.markdown(f"✅ **{question}**")
+                    st.write(explanation)
+                else:
+                    st.markdown(f"↺ **{question}**")
+                    if answer == "Choose an answer":
+                        st.write(f"You skipped this one. Correct answer: **{correct}**.")
+                    else:
+                        st.write(f"Your answer: **{answer}**. Correct answer: **{correct}**.")
+                    st.caption(explanation)
 
     with st.expander("Check the facts"):
         st.markdown(
