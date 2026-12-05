@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrated landscape of the Democratic Republic of the Congo</title>
+  <desc id="desc">Green rainforest hills, a winding blue river, distant mountains, and colorful mineral crystals beneath the ground.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f5dca3"/><stop offset="1" stop-color="#efb875"/></linearGradient>
+    <linearGradient id="river" x2="1" y2="1"><stop stop-color="#63d4d2"/><stop offset="1" stop-color="#238ab4"/></linearGradient>
+    <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#73513e"/><stop offset="1" stop-color="#342c36"/></linearGradient>
+    <clipPath id="frame"><rect x="8" y="8" width="1104" height="634" rx="34"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="650" fill="#dfece0"/>
+    <path d="M0 0h1120v340H0z" fill="url(#sky)"/>
+    <circle cx="866" cy="120" r="55" fill="#fff0c1" opacity=".9"/>
+    <path d="m0 330 173-145 123 116 150-204 167 214 138-143 122 139 136-100 111 127v205H0z" fill="#627f6b"/>
+    <path d="m0 355 176-113 138 83 168-167 143 167 126-110 145 133 119-71 105 93v184H0z" fill="#345f55"/>
+    <path d="M0 353c111-29 183-2 285 38 107 42 161-9 274-4 105 5 196 53 298 24 103-30 166-32 263 4v110H0z" fill="#4f8a62"/>
+    <path d="M0 409c116-36 215-15 313 31 112 53 174 26 274-11 119-43 216-4 310 23 78 23 143 17 223-8v206H0z" fill="#28654e"/>
+    <path d="M0 469c139-27 232 0 332 50 91 45 167 35 269-12 98-46 188-45 284-9 78 29 147 30 235 4v148H0z" fill="#174a43"/>
+    <g fill="#173d38" opacity=".9">
+      <path d="m62 425 28-92 29 92h-17v46H79v-46zM132 424l32-109 33 109h-20v53h-26v-53zM1000 415l31-104 32 104h-19v61h-25v-61zM1063 438l24-82 25 82h-15v47h-20v-47z"/>
+      <path d="m370 403 23-76 24 76h-15v39h-18v-39zM771 420l25-86 26 86h-16v48h-20v-48z"/>
+    </g>
+    <path d="M545 346c-12 45 20 70 62 96 55 34 39 55-13 83-44 24-75 39-53 79 13 23 43 42 49 86h168c-21-45-60-75-115-103-43-22-42-34 7-61 68-37 81-76 27-115-39-28-66-40-64-65z" fill="url(#river)"/>
+    <path d="M586 390c4 39 64 51 72 83 6 25-62 50-84 71" fill="none" stroke="#b9f5e4" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+    <path d="M0 545c188-17 284 12 391 47 130 43 246 49 356 15 148-46 240-29 373 3v40H0z" fill="url(#earth)"/>
+    <path d="M0 545c188-17 284 12 391 47 130 43 246 49 356 15 148-46 240-29 373 3" fill="none" stroke="#9a7951" stroke-width="11"/>
+    <g stroke="#b3d5ba" stroke-width="2" fill="none" opacity=".44"><path d="M22 166c141-52 231-42 349 0M36 194c125-42 230-32 328 4M747 224c89-42 198-36 330 8M753 252c92-33 192-29 311 11"/></g>
+    <g transform="translate(246 578)"><path d="m0 32 20-38 21 38-21 31z" fill="#d77942" stroke="#f2bd75" stroke-width="4"/><path d="m58 27 18-48 25 43-19 39z" fill="#52b6d1" stroke="#a9e3eb" stroke-width="4"/><path d="m125 36 22-35 20 34-20 32z" fill="#966fd1" stroke="#c7b2ef" stroke-width="4"/></g>
+    <g transform="translate(74 70)"><rect width="290" height="52" rx="26" fill="#173d38" opacity=".94"/><circle cx="27" cy="26" r="9" fill="#e2ae64"/><text x="49" y="33" fill="#fff5dc" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1.1">LAND OF MANY STORIES</text></g>
+    <g transform="translate(750 545)"><rect width="300" height="58" rx="18" fill="#f8ebd2"/><text x="24" y="25" fill="#274e43" font-family="Arial,sans-serif" font-size="15" font-weight="700">NATURE · KNOWLEDGE · POSSIBILITY</text><text x="24" y="44" fill="#55786a" font-family="Arial,sans-serif" font-size="13">A landscape with many stories to explore</text></g>
+  </g>
+  <rect x="8" y="8" width="1104" height="634" rx="34" fill="none" stroke="#f9f0da" stroke-width="8"/>
+</svg>

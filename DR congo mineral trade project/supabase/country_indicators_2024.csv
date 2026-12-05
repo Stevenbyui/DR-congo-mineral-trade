@@ -1,0 +1,4 @@
+metric,year,value,unit,source
+goods_exports_usd,2024,37395099696,USD,"UN Comtrade; goods; annual; reporter 180 (Dem. Rep. of the Congo); partner 0 (World); commodity TOTAL; flow X; Trade value (US$)"
+goods_imports_usd,2024,13593836239,USD,"UN Comtrade; goods; annual; reporter 180 (Dem. Rep. of the Congo); partner 0 (World); commodity TOTAL; flow M; Trade value (US$)"
+goods_trade_total_usd,2024,50988935935,USD,"Calculated from UN Comtrade 2024 goods exports plus imports; reporter 180; partner 0 (World); commodity TOTAL"

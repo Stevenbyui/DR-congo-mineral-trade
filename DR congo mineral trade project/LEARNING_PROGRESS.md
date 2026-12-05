@@ -28,7 +28,7 @@ Query settings: annual goods exports, reporter Dem. Rep. of the Congo, partner W
 | Cobalt ores and concentrates (2605) | 0.013857638 | 0.010627658 | **missing** | 0.000000146 | 0.000000020 |
 | Gold (7108) | 0.003959114 | 0.002325365 | 0.002663727 | 1.327514937 | 1.793095146 |
 
-- Cobalt is currently only HS 2605 (ore/concentrates), not all cobalt-related products. 2022 is still missing. Values for 2023 ($146) and 2024 ($20) are as the user reports Comtrade showed.
+- Cobalt is currently only HS 2605 (ore/concentrates), not all cobalt-related products. The 2022 UN Comtrade query returned “No data for this query”; do not insert zero or a blank numeric row. Keep the year missing in the import table unless the schema gets a dedicated data-status field. Values for 2023 ($146) and 2024 ($20) are as the user reports Comtrade showed.
 - Copper is currently only HS 2603 (ore/concentrates), not all copper products. User confirmed the very low 2022 figure ($11,983) is correct in the result.
 - Gold 2021 quantity and net weight were marked estimated; 2022 showed quantity 0 and no weight; 2023 quantity/weight were marked estimated; the 2024 result showed 666,605 kg, which has not been cross-checked. The table/chart work is about value, not quantity.
 - If later adding cobalt HS 2822 and 8105, remember the current unique `(mineral, year)` table constraint: either aggregate the agreed product codes by year into one cobalt row or revise the schema to retain product-code-level rows.
