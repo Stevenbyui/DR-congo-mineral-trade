@@ -143,9 +143,144 @@ CAREER_PATHS = {
 }
 
 
+CAREER_AREAS = [
+    {
+        "title": "🪨 Earth, geology & maps",
+        "roles": "Geologist · exploration technician · GIS and mapping specialist · mine surveyor",
+        "focus": "Study rocks, map land, and help teams understand where resources may be found.",
+        "subjects": "Earth science, geography, mathematics, and computing",
+    },
+    {
+        "title": "⚙️ Engineering & mineral processing",
+        "roles": "Mining engineer · geotechnical engineer · metallurgist · laboratory technician",
+        "focus": "Plan safer operations, design equipment, and test or process mineral materials.",
+        "subjects": "Mathematics, physics, chemistry, design, and engineering",
+    },
+    {
+        "title": "🌿 Environment, water & safety",
+        "roles": "Environmental scientist · water-quality technician · occupational safety specialist · restoration officer",
+        "focus": "Monitor water and land, protect workers, and plan for responsible mine closure.",
+        "subjects": "Biology, chemistry, earth science, health, and environmental studies",
+    },
+    {
+        "title": "📊 Data, business & communities",
+        "roles": "Data analyst · supply-chain specialist · economist · teacher · community-development worker",
+        "focus": "Use data and communication to understand trade, jobs, public revenue, and community priorities.",
+        "subjects": "Mathematics, statistics, computer science, economics, languages, and civics",
+    },
+]
+
+
+DRC_UNIVERSITY_OPTIONS = [
+    {
+        "name": "University of Lubumbashi (UNILU)",
+        "city": "Lubumbashi · Haut-Katanga",
+        "programs": "Mining engineering, geology, metallurgy, industrial chemistry",
+        "fit": "Exploration, mine planning, mineral processing, laboratory work",
+        "url": "https://www.unilu.ac.cd/facultes-et-enseignement/",
+    },
+    {
+        "name": "University of Kolwezi (UNIKOL)",
+        "city": "Kolwezi · Lualaba",
+        "programs": "Mining geology and geotechnical engineering",
+        "fit": "Rocks, mineral deposits, field observations, ground and slope safety",
+        "url": "https://unikol.ac.cd/programs/",
+    },
+    {
+        "name": "University of Kinshasa (UNIKIN)",
+        "city": "Kinshasa",
+        "programs": "Geosciences (geology and geomatics), chemistry, mathematics, statistics, computing, environmental science",
+        "fit": "Geology, maps and GIS, data, chemistry, environmental monitoring",
+        "url": "https://minesursi.gouv.cd/images/Maquette%20Faculte%20des%20sciences%20et%20technologie%20Chimie%20Geosciences%20Mathematiques%20Statistique%20et%20Informatique%20Physique%20Sciences%20de%20la%20vie%20Sciences%20et%20gestion%20environnement.pdf",
+    },
+    {
+        "name": "Université Mapon",
+        "city": "Kindu · Maniema",
+        "programs": "Mining, electrical, computer and mechanical engineering",
+        "fit": "Engineering, equipment, technology, maintenance and problem-solving",
+        "url": "https://universitemapon.ac.cd/en/facultes/polytechnique/",
+    },
+]
+
+
+INTERNATIONAL_UNIVERSITY_OPTIONS = [
+    {
+        "name": "University of Zambia · School of Mines",
+        "city": "Lusaka · Zambia",
+        "programs": "Mining engineering, geology, geotechnical engineering, metallurgy, occupational safety and environment",
+        "fit": "A nearby regional option for mining, geology, processing, and safety careers",
+        "url": "https://www.mines.unza.zm/mines/undergraduates",
+    },
+    {
+        "name": "University of the Witwatersrand (Wits)",
+        "city": "Johannesburg · South Africa",
+        "programs": "Mining engineering",
+        "fit": "Mine design, mineral resources, engineering, environment, and safety",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/mining-engineering/",
+    },
+    {
+        "name": "University of British Columbia (UBC)",
+        "city": "Vancouver · Canada",
+        "programs": "Geological engineering, with geotechnical, environmental, and natural-resources areas",
+        "fit": "Geology, mine-related ground conditions, water, and environmental work",
+        "url": "https://engineering.ubc.ca/programs/undergraduate/geological-engineering",
+    },
+    {
+        "name": "University of Arizona",
+        "city": "Tucson · United States",
+        "programs": "Mining engineering",
+        "fit": "Mine planning, operations, equipment, data, and mineral economics",
+        "url": "https://environment.arizona.edu/major/mining-engineering",
+    },
+]
+
+
+MINE_MAPS = {
+    "Kamoa–Kakula copper complex": {
+        "area": "About 25 km west of Kolwezi, Lualaba",
+        "url": "https://maps.google.com/maps?q=Kamoa-Kakula%20Copper%20Mine%2C%20DRC&t=k&z=11&output=embed",
+        "source": "https://www.kamoacopper.com/en/operations/",
+    },
+    "Tenke Fungurume mine": {
+        "area": "Tenke–Fungurume area, Lualaba",
+        "url": "https://maps.google.com/maps?q=Tenke%20Fungurume%20Mine%2C%20DRC&t=k&z=11&output=embed",
+        "source": "https://ctcpm.cd/datawarehouse.ctcpm.cd/public/activite/mine/mine",
+    },
+    "Mutanda mining area": {
+        "area": "About 40 km east of Kolwezi, Lualaba",
+        "url": "https://maps.google.com/maps?q=Mutanda%20Mining%2C%20Kolwezi%2C%20DRC&t=k&z=11&output=embed",
+        "source": "https://www.glencore.com/.rest/api/v1/documents/11478542d134a3cc42f91597385eca03/2024%2BMutanda%2BMining%2BResponsible%2BSupply%2BChain%2BDue%2BDiligence%2BReport.pdf",
+    },
+}
+
+
+STUDENT_FAQ = [
+    (
+        "What is the difference between a mineral and an ore?",
+        "A mineral is a naturally occurring material with a particular composition. An ore is rock that contains minerals people can usefully recover. Coltan is an ore name; tantalum and niobium are metals that can be recovered from some coltan ores.",
+    ),
+    (
+        "Does every phone or battery contain cobalt or tantalum?",
+        "No. Products are designed differently. Some batteries use cobalt and some use less or none. Tantalum capacitors are used in some electronics, but a product's exact materials vary by model.",
+    ),
+    (
+        "Does mining production tell us how much money communities receive?",
+        "No. Production measures material output. It does not tell us by itself how much revenue becomes wages, public services, taxes, or local investment. Those questions need other evidence too.",
+    ),
+    (
+        "Can I work in the minerals sector without working underground?",
+        "Yes. People also work in geology and mapping, laboratories, engineering, water and environmental monitoring, health and safety, transport, data, teaching, law, and community development.",
+    ),
+    (
+        "What subjects should I focus on at school?",
+        "Mathematics and science are useful starting points. Add geography and computing for mapping and data, chemistry for laboratories and processing, and biology or environmental science for water, land, and wildlife work.",
+    ),
+]
+
+
 def render_start_here() -> None:
     with st.container(border=True):
-        st.badge("🇨🇩 DISCOVER THE DRC", color="orange")
+        st.badge("DISCOVER THE DRC", color="orange")
         st.title("A world of wonder beneath our feet")
         st.write(
             "Meet the minerals found in the Democratic Republic of the Congo, discover "
@@ -289,6 +424,23 @@ def render_mineral_lab() -> None:
             "that can be recovered from it."
         )
 
+    st.header("🛰️ Explore the Copperbelt from above")
+    st.write(
+        "Choose a well-known mine area to explore the landscape in Google Maps satellite view."
+    )
+    selected_mine = st.selectbox("Choose a mine area", list(MINE_MAPS), key="mineral_lab_mine_map")
+    mine = MINE_MAPS[selected_mine]
+    st.caption(f"Approximate area: {mine['area']}")
+    st.iframe(mine["url"], height=430)
+    st.link_button(
+        "Open this satellite view in Google Maps",
+        mine["url"].replace("&output=embed", ""),
+    )
+    st.caption(
+        f"Location reference: [mine information]({mine['source']}). Satellite imagery dates vary; "
+        "this map is for learning and does not show verified mine boundaries or site access."
+    )
+
 
 def render_everyday_technology() -> None:
     st.caption("🪨 FROM THE GROUND TO THE THINGS WE USE")
@@ -329,23 +481,69 @@ def render_everyday_technology() -> None:
 
 
 def render_careers_and_quiz() -> None:
-    st.caption("🚀 YOUR CURIOSITY CAN BECOME A CAREER")
-    st.title("Find your path—and take the quick quiz 🎯")
-
-    st.subheader("💭 What do you enjoy?")
-    interest = st.selectbox("Choose the statement that sounds most like you", list(CAREER_PATHS))
-    path = CAREER_PATHS[interest]
-    with st.container(border=True):
-        st.markdown("### Career ideas")
-        st.write(path["what"])
-        st.markdown(f"**Fields to explore:** {path['roles']}")
-        st.markdown(f"**School subjects to try:** {path['subjects']}")
-    st.caption(
-        "These are starting points, not limits. People in mining and minerals also work "
-        "in universities, recycling, manufacturing, government, and community organizations."
+    st.caption("CAREERS & STUDY · FIND YOUR NEXT STEP")
+    st.title("Many ways to shape the minerals future")
+    st.write(
+        "A minerals career can involve rocks, engineering, clean water, business, data, "
+        "or helping communities. Explore the kinds of work, then compare places to study."
     )
 
-    st.subheader("🧠 Quick mineral quiz")
+    st.header("1 · Explore career areas", icon=":material/work:")
+    for index, area in enumerate(CAREER_AREAS):
+        with st.expander(area["title"], expanded=index == 0):
+            st.write(area["focus"])
+            st.markdown(f"**Career options:** {area['roles']}")
+            st.markdown(f"**Useful subjects:** {area['subjects']}")
+
+    st.header("2 · Find a starting path", icon=":material/explore:")
+    interest = st.selectbox(
+        "What do you enjoy? Choose the statement that sounds most like you",
+        list(CAREER_PATHS),
+        key="career_interest_path",
+    )
+    path = CAREER_PATHS[interest]
+    with st.container(border=True):
+        st.subheader("A path that may fit you")
+        st.write(path["what"])
+        st.markdown(f"**Career options:** {path['roles']}")
+        st.markdown(f"**School subjects to try:** {path['subjects']}")
+    st.caption(
+        "These are ideas to explore, not limits. Many people in the minerals sector work "
+        "in manufacturing, recycling, government, universities, and community organizations."
+    )
+
+    st.header("3 · Compare universities", icon=":material/school:")
+    st.write(
+        "Start with options in the DRC, or explore programmes in other countries. "
+        "Each link goes to an official university page."
+    )
+
+    def show_university_cards(options: list[dict[str, str]]) -> None:
+        university_columns = st.columns(2, gap="medium")
+        for index, university in enumerate(options):
+            with university_columns[index % 2]:
+                with st.container(border=True):
+                    st.markdown(f"### {university['name']}")
+                    st.caption(university["city"])
+                    st.markdown(f"**Programmes to explore:** {university['programs']}")
+                    st.write(f"**Related career areas:** {university['fit']}.")
+                    st.link_button(
+                        "View official programme information",
+                        university["url"],
+                        width="stretch",
+                    )
+
+    drc_tab, international_tab = st.tabs(["In the DRC", "🌍 Outside the DRC"])
+    with drc_tab:
+        show_university_cards(DRC_UNIVERSITY_OPTIONS)
+    with international_tab:
+        show_university_cards(INTERNATIONAL_UNIVERSITY_OPTIONS)
+    st.caption(
+        "Course listings and admissions can change. For study outside the DRC, check each "
+        "school's international entry rules, language requirements, costs, visas, and funding."
+    )
+
+    st.header("4 · Quick mineral quiz", icon=":material/quiz:")
     with st.form("mineral_learning_quiz"):
         answer_copper = st.selectbox(
             "1. ⚡ Which metal is widely used in electrical wiring?",
@@ -421,3 +619,9 @@ def render_careers_and_quiz() -> None:
             f"[USGS cobalt summary]({USGS_COBALT}) · "
             f"[USGS tantalum information]({USGS_TANTALUM})"
         )
+
+    st.header("5 · Q&A: questions learners ask", icon=":material/forum:")
+    st.write("Curiosity is a great place to start. Choose a question to explore the answer.")
+    for question, answer in STUDENT_FAQ:
+        with st.expander(question):
+            st.write(answer)

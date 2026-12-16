@@ -1,9 +1,7 @@
 import base64
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
-from supabase import create_client
 
 from app_pages.learning import (
     render_careers_and_quiz,
@@ -11,7 +9,7 @@ from app_pages.learning import (
     render_mineral_lab,
     render_start_here,
 )
-from app_pages.minerals import render_minerals
+from app_pages.news import render_mineral_news
 from app_pages.routes import render_routes
 from app_pages.trade import render_trade
 
@@ -19,69 +17,11 @@ from app_pages.trade import render_trade
 APP_DIR = Path(__file__).resolve().parent
 LOGO_PATH = APP_DIR / "drc logo.jpg"
 BACKGROUND_PATH = APP_DIR / "assets" / "drc-learning-landscape.svg"
-EXPORT_COLUMNS = ["mineral", "year", "export_value_usd_billions", "source"]
-
 st.set_page_config(
     page_title="DRC mineral discovery",
-    page_icon="🇨🇩",
     layout="wide",
     initial_sidebar_state="expanded",
 )
-
-
-@st.cache_data(ttl=900, show_spinner=False)
-def load_mineral_exports(supabase_url: str, supabase_key: str) -> pd.DataFrame:
-    client = create_client(supabase_url, supabase_key)
-    response = (
-        client.table("mineral_exports")
-        .select("mineral,year,export_value_usd_billions,source")
-        .order("year")
-        .execute()
-    )
-    return pd.DataFrame(response.data, columns=EXPORT_COLUMNS)
-
-
-def get_supabase_credentials() -> tuple[str, str] | None:
-    try:
-        supabase_url = st.secrets.get("SUPABASE_URL")
-        supabase_key = st.secrets.get("SUPABASE_PUBLISHABLE_KEY")
-    except Exception:
-        return None
-
-    if not supabase_url or not supabase_key:
-        return None
-    return str(supabase_url), str(supabase_key)
-
-
-def show_export_page(page: str) -> None:
-    credentials = get_supabase_credentials()
-    if credentials is None:
-        st.info(
-            "This data page needs the Supabase connection. Add the two Supabase "
-            "values to the secrets file in the .streamlit folder; the learning pages work without it."
-        )
-        return
-
-    try:
-        exports = load_mineral_exports(*credentials)
-    except Exception:
-        st.warning(
-            "I couldn't load the export records. Check the Supabase connection "
-            "and the mineral_exports table, then refresh this page."
-        )
-        return
-
-    if exports.empty:
-        st.info(
-            "The export table is connected but has no records yet. Add sourced "
-            "records to Supabase to make these charts appear."
-        )
-        return
-
-    if page == "Mineral exports":
-        render_minerals(exports)
-    else:
-        render_trade(exports)
 
 
 background_svg = base64.b64encode(BACKGROUND_PATH.read_bytes()).decode("ascii")
@@ -168,39 +108,61 @@ st.html(
 )
 
 
+if LOGO_PATH.exists():
+    st.logo(str(LOGO_PATH), size="large")
+
+page = st.navigation(
+    {
+        "Learn": [
+            st.Page(
+                render_start_here,
+                title="Start here",
+                icon=":material/home:",
+                default=True,
+            ),
+            st.Page(
+                render_mineral_lab,
+                title="Mineral lab",
+                icon=":material/science:",
+            ),
+            st.Page(
+                render_everyday_technology,
+                title="Everyday technology",
+                icon=":material/devices:",
+            ),
+        ],
+        "Careers & study": [
+            st.Page(
+                render_careers_and_quiz,
+                title="Explore careers and study",
+                icon=":material/school:",
+            ),
+        ],
+        "Trade": [
+            st.Page(
+                render_mineral_news,
+                title="Mineral news",
+                icon=":material/newspaper:",
+            ),
+            st.Page(
+                render_trade,
+                title="Trade & exports",
+                icon=":material/public:",
+                url_path="trade-exports",
+            ),
+            st.Page(
+                render_routes,
+                title="Trade routes",
+                icon=":material/route:",
+            ),
+        ],
+    },
+    position="sidebar",
+    expanded=True,
+)
+
 with st.sidebar:
-    if LOGO_PATH.exists():
-        st.image(str(LOGO_PATH), width=145)
-    st.markdown("## 🇨🇩 DRC mineral discovery")
-    st.caption("⛏️ Learn · explore · imagine")
-    page_icons = {
-        "Start here": "🚀",
-        "Mineral lab": "🧪",
-        "Everyday technology": "📱",
-        "Careers & quiz": "🎯",
-        "Mineral exports": "📊",
-        "Trade & exports": "🌍",
-        "Trade routes": "🗺️",
-    }
-    page = st.radio(
-        "Choose a section",
-        list(page_icons),
-        format_func=lambda section: f"{page_icons[section]}  {section}",
-        label_visibility="collapsed",
-    )
     st.divider()
     st.caption("For curious learners and future problem-solvers")
 
-
-if page == "Start here":
-    render_start_here()
-elif page == "Mineral lab":
-    render_mineral_lab()
-elif page == "Everyday technology":
-    render_everyday_technology()
-elif page == "Careers & quiz":
-    render_careers_and_quiz()
-elif page in {"Mineral exports", "Trade & exports"}:
-    show_export_page(page)
-else:
-    render_routes()
+page.run()

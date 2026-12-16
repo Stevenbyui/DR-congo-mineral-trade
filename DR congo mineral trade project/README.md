@@ -8,10 +8,11 @@ A student-friendly Streamlit website about the Democratic Republic of the Congo'
 - Mineral lab — learn about copper, cobalt, and coltan (an ore that can contain tantalum and niobium minerals).
 - Everyday technology — explore stages from ore to products and recycling.
 - Careers & quiz — match interests to possible study and career fields, then check understanding.
-- Mineral exports and Trade & exports — explore sourced export records from Supabase.
+- Mineral news — open curated reporting and research on mine sites and workers.
+- Trade & exports — compare DRC import/export partners, the national export product mix, and selected mineral export trends.
 - Trade routes — learn why a reported trade partner does not always describe a product's entire journey.
 
-The Economy and Reports sections were replaced with learning activities. The educational pages work without a database connection. Export pages need the Supabase table described below.
+The educational pages work without a database connection. Trade-partner figures and the selected mineral export series are read from the project's CSV files. The news page links to publisher pages and is curated rather than live-updating.
 
 ## Run locally on Windows
 
@@ -23,18 +24,13 @@ From this project folder in PowerShell:
 
 The site opens at the local address printed in the terminal, usually http://localhost:8501.
 
-## Supabase setup for export pages
+## Trade data files
 
-Create a secrets.toml file inside the .streamlit folder with your project's URL and publishable key:
+- `trade_partners_2023.csv` contains 2023 reported goods imports and exports by partner/market.
+- `drc_exports_by_product_2023.csv` contains the 2023 national export product mix.
+- `mineral_exports.csv` contains selected mineral-category export values by year.
 
-~~~toml
-SUPABASE_URL = "your-supabase-project-url"
-SUPABASE_PUBLISHABLE_KEY = "your-supabase-publishable-key"
-~~~
-
-Keep this file private; it is excluded by .gitignore. The mineral_exports table should contain mineral, year, export_value_usd_billions, and source. The app does not invent values when the table is empty or unavailable.
-
-For Streamlit Community Cloud, set the same values in the app's Secrets settings rather than committing secrets.toml.
+Partner and product summaries are sourced from the WTO Tariff & Trade Data DRC profile, which cites UN Comtrade. The product mix is national, not a product-by-destination table. Partner reporting does not trace physical shipment routes. Sources and year labels are shown in the app.
 
 ## Learning sources
 
